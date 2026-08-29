@@ -297,11 +297,19 @@ ArrasRenderer::statusHandler(const std::string& msg)
 bool
 ArrasRenderer::allocate(MoonrayOutput output, PixelData& pd, const PixelSize& request)
 {
-    pd.mChannels = output.isBeauty() ? 4 : request.mChannels;
-    pd.mWidth = request.mWidth;
-    pd.mHeight = request.mHeight;
-    pd.vec.assign(pd.mWidth * pd.mHeight * pd.mChannels, 0.0f);
-    pd.mData = pd.vec.data();
+    const unsigned channels = request.mChannels;
+    if (not pd.mData ||
+        pd.mWidth != request.mWidth ||
+        pd.mHeight != request.mHeight ||
+        pd.mChannels != channels)
+    {
+        pd.mChannels = channels;
+        pd.mWidth = request.mWidth;
+        pd.mHeight = request.mHeight;
+        pd.vec.assign(pd.mWidth * pd.mHeight * pd.mChannels, 0.0f);
+        pd.mData = pd.vec.data();
+        pd.filmActivity = ~0u;
+    }
     return true;
 }
 
