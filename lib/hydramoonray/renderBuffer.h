@@ -46,8 +46,8 @@ public:
     void Resolve() override;
 
     /// Map the buffer for reading/writing. This is for locking, but not used by
-    /// Moonray, where Resolve() is the only thing that changes the buffer
-    void* Map() override { mMappers++; return mPixelData.mData; }
+    /// Moonray beyond resolving for clients that never call Resolve(), such as Blender
+    void* Map() override { if (!mMappers++) Resolve(); return mPixelData.mData; }
     void Unmap() override { mMappers--; }
     bool IsMapped() const override { return mMappers.load() != 0; }
 
