@@ -334,6 +334,12 @@ HdMoonray_Light::syncParams(const SdfPath& id,
         }
 
 
+        // UsdLux normalizes by the area in scene units
+        if (attrName == "apply_scene_scale") {
+            (*attrIt).set(false);
+            continue;
+        }
+
         // Find the equivalent Lux attribute
         static const std::map<std::string,TfToken> map = {
             { "color", HdLightTokens->color },
