@@ -35,7 +35,13 @@ public:
         delete renderDelegate;
     }
 
-#if HD_API_VERSION >= 97
+#if HD_API_VERSION >= 103
+    bool IsSupported(
+        HdRendererCreateArgsSchema const &rendererCreateArgs,
+        std::string *reasonWhyNot = nullptr) const override {
+        return true;
+    }
+#elif HD_API_VERSION >= 97
     bool IsSupported(
         HdContainerDataSourceHandle const &rendererCreateArgs,
         std::string *reasonWhyNot = nullptr) const override {
